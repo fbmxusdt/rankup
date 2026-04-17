@@ -1,0 +1,157 @@
+/* @import must precede all @tailwind directives — PostCSS requirement */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #020B18;
+  color: #E0F2FE;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #040F1E; }
+::-webkit-scrollbar-thumb { background: #0369A1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #0EA5E9; }
+
+/* Grid background */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(14,165,233,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,165,233,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glass card */
+.glass {
+  background: rgba(7, 20, 40, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(14, 165, 233, 0.15);
+}
+
+.glass-bright {
+  background: rgba(11, 28, 56, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+}
+
+/* Ocean glow button */
+.btn-ocean {
+  background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%);
+  box-shadow: 0 4px 20px rgba(14,165,233,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+  transition: all 0.2s ease;
+}
+.btn-ocean:hover {
+  box-shadow: 0 6px 28px rgba(14,165,233,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+  transform: translateY(-1px);
+}
+.btn-ocean:active { transform: translateY(0); }
+.btn-ocean:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Rank badges */
+.rank-0 { background: rgba(100,116,139,0.2); border: 1px solid rgba(100,116,139,0.4); color: #94A3B8; }
+.rank-1 { background: rgba(14,165,233,0.15); border: 1px solid rgba(14,165,233,0.45); color: #38BDF8; }
+.rank-2 { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D; }
+
+/* Animated border */
+@keyframes borderPulse {
+  0%, 100% { border-color: rgba(14,165,233,0.2); }
+  50%       { border-color: rgba(14,165,233,0.5); }
+}
+.border-pulse { animation: borderPulse 3s ease-in-out infinite; }
+
+/* Stat card shimmer */
+.shimmer-card {
+  background: linear-gradient(
+    105deg,
+    rgba(7,20,40,0) 40%,
+    rgba(14,165,233,0.08) 50%,
+    rgba(7,20,40,0) 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Genealogy tree lines */
+.tree-line {
+  border-left: 2px solid rgba(14,165,233,0.3);
+  margin-left: 1rem;
+  padding-left: 1rem;
+}
+
+/* Floating glow orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Input styles */
+.input-ocean {
+  background: rgba(4, 15, 30, 0.8);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  color: #E0F2FE;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-ocean:focus {
+  outline: none;
+  border-color: rgba(14, 165, 233, 0.6);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+.input-ocean::placeholder { color: rgba(148, 163, 184, 0.5); }
+
+/* Nav active */
+.nav-active {
+  background: rgba(14, 165, 233, 0.12);
+  border-left: 2px solid #0EA5E9;
+  color: #38BDF8;
+}
+
+/* Loading skeleton */
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.8; }
+}
+.skeleton {
+  background: rgba(14, 165, 233, 0.1);
+  border-radius: 4px;
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+/* Progress bar */
+.progress-ocean {
+  background: linear-gradient(90deg, #0284C7, #38BDF8);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+
+/* Staggered animation delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }

@@ -1,0 +1,31 @@
+{
+  "name": "rankUp",
+  "homepage": "https://fbmxdao.com",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist --cname fbmxdao.com"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^6.28.0",
+    "wagmi": "^2.19.0",
+    "@wagmi/core": "^2.22.0",
+    "viem": "^2.21.0",
+    "@tanstack/react-query": "^5.62.0",
+    "gh-pages": "^6.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
+    "vite": "^8.0.0",
+    "tailwindcss": "^3.4.17",
+    "postcss": "^8.4.49",
+    "autoprefixer": "^10.4.20"
+  }
+}
